@@ -7,6 +7,7 @@ Skills for [Claude](https://claude.com), in Claude Code and the Claude app. A sk
 | [flashcard-deck](flashcard-deck/) | Turns any subject, or material you already have (lecture PDFs, slides, notes, a repo, existing Anki cards), into print-friendly study flashcards grouped by topic, with PDFs, and optionally YouTube videos and thumbnails. It starts by asking what you need. |
 | [humanize-document](humanize-document/) | Lowers a document's AI-content score below a target (50% by default) as measured by the **JustDone** AI detector, by rewriting its most-flagged paragraphs in the **Grubby** humanizer a few at a time. Claude checks every rewrite so facts, terms and formatting stay correct. Works on Word, Markdown and text files. **Needs paid Grubby and JustDone subscriptions.** |
 | [book-writer](book-writer/) | Writes a book on any topic step by step: asks the topic, suggests titles, proposes an outline, writes chapters once you approve, tests every code sample, and ends by recommending a plagiarism and AI-content check. |
+| [free-voice](free-voice/) | Free AI voiceovers: turns any text or script into a natural-sounding WAV narration with Google Gemini text-to-speech, lets you design your own voices, and helps you pick a default. **Needs your own free Google API key** (Claude walks you through it in about a minute). |
 
 ## Install a skill
 
@@ -17,6 +18,7 @@ Skills for [Claude](https://claude.com), in Claude Code and the Claude app. A sk
 /plugin install flashcard-deck@walid-ahmed-skills
 /plugin install humanize-document@walid-ahmed-skills
 /plugin install book-writer@walid-ahmed-skills
+/plugin install free-voice@walid-ahmed-skills
 ```
 
 Install only the skills you want. Restart Claude Code afterwards, then just ask for what a skill does ("make flashcards about Docker"). To get updates later: `/plugin marketplace update walid-ahmed-skills`.
@@ -29,11 +31,12 @@ mkdir -p ~/.claude/skills
 cp -r claude-skills/flashcard-deck ~/.claude/skills/
 cp -r claude-skills/humanize-document ~/.claude/skills/
 cp -r claude-skills/book-writer ~/.claude/skills/
+cp -r claude-skills/free-voice ~/.claude/skills/
 ```
 
 Start a new Claude Code session afterwards. The skill is then listed, and you can call it by name (for example `/flashcard-deck`) or just ask for what it does. To update, pull the repo and copy the folder again.
 
-**Claude app**: download the skill's file from [`dist/`](dist/) ([`flashcard-deck.skill`](dist/flashcard-deck.skill), [`humanize-document.skill`](dist/humanize-document.skill) or [`book-writer.skill`](dist/book-writer.skill)) and open it in Claude. If your account or organization allows custom skills, a **Save skill** button installs it. humanize-document works best in Claude Code, because it drives Grubby and JustDone in your Chrome and edits files on your computer.
+**Claude app**: download the skill's file from [`dist/`](dist/) ([`flashcard-deck.skill`](dist/flashcard-deck.skill), [`humanize-document.skill`](dist/humanize-document.skill) [`book-writer.skill`](dist/book-writer.skill) or [`free-voice.skill`](dist/free-voice.skill)) and open it in Claude. If your account or organization allows custom skills, a **Save skill** button installs it. humanize-document works best in Claude Code, because it drives Grubby and JustDone in your Chrome and edits files on your computer.
 
 ---
 
@@ -59,9 +62,9 @@ Make a deck of question-and-answer flashcards that teach the concept first, prin
 
 ### Example
 
-**[FastAPI Flashcards: from Routes to JWT Authentication](https://www.youtube.com/watch?v=dwvtkUu2rbM&t=4s)** is a FastAPI flashcard deck in this style, made into a YouTube video.
+**[FastAPI Flashcards: 69 Cards, from HTTP Basics to Testing and Web Pages](https://www.youtube.com/watch?v=0W1D1FJgRYk)** is a FastAPI flashcard deck in this style, made into a YouTube video.
 
-<p align="center"><a href="https://www.youtube.com/watch?v=dwvtkUu2rbM&t=4s"><img src="https://i.ytimg.com/vi/dwvtkUu2rbM/hqdefault.jpg" alt="FastAPI Flashcards: from Routes to JWT Authentication, on YouTube" width="480"></a></p>
+<p align="center"><a href="https://www.youtube.com/watch?v=0W1D1FJgRYk"><img src="https://i.ytimg.com/vi/0W1D1FJgRYk/hqdefault.jpg" alt="FastAPI Flashcards: 69 Cards, from HTTP Basics to Testing and Web Pages, on YouTube" width="480"></a></p>
 
 ### How to use it
 
@@ -224,6 +227,50 @@ python3 book-writer/scripts/check_code.py chapter-01.md
 ```
 
 Start a block with `# no-run` to skip fragments that are not meant to run on their own.
+
+## free-voice
+
+Free AI voiceovers in Claude Code. Ask for a voiceover, narration or audio version of a script, and Claude makes a natural-sounding WAV with Google Gemini text-to-speech. There's no ElevenLabs and no subscription. You need Python 3 (no pip installs) and a free Google API key of your own.
+
+### Hear it
+
+- [Gacrux reading a sample line](docs/free-voice/sample-gacrux.m4a) (deep, calm narrator)
+- [Charon reading the same line](docs/free-voice/sample-charon.m4a) (informative)
+- [A short Gacrux test](docs/free-voice/sample-gacrux-short.m4a)
+
+(GitHub doesn't play audio inline. Click a link, then **View raw** or the download button.)
+
+### Set it up from scratch
+
+1. Install the skill (plugin or folder copy, see [Install a skill](#install-a-skill)), then start a new Claude Code session.
+2. Say **"set up free-voice"**. Claude checks Python, opens Google AI Studio and an empty key file, and tells you what to click:
+   - Create a **new Google project just for this, with no billing**. Don't use a project a real app uses: billing would make requests paid, and quotas are shared per project.
+   - Click **Create key**, copy it, paste it into the open key file and save. Don't paste it into the chat.
+3. Claude makes a short test, then runs **Pick a voice**: you describe what you want ("deep calm narrator"), and it builds a page with 3 custom-designed voices and 2 studio voices to play and choose from.
+
+Your key and settings stay on your computer: in the skill folder for a folder copy, or in `~/.free-voice/` for a plugin install. Never share `key.txt`.
+
+### How to use it
+
+Just ask in plain words:
+
+- "Make a voiceover of this: ..." or "Narrate the file intro.txt"
+- "Read it slowly, in a warm tone" (sets a style)
+- "Use Charon for this one", "Find me a female British voice" (searches 200+ extra voices), "Pick a voice"
+- "How many voiceovers have I used today?"
+
+In the text, tags like `<short pause>`, `<long pause>`, `<sigh>`, `<laugh>` and `<whispers>` add natural moments. Write numbers as words.
+
+### Is it free?
+
+On a Google project **without billing**, Google can't charge you. Google's pricing page lists the Gemini TTS models as free of charge on the free tier. When you hit the free limit, requests just fail until the quota resets, and the skill tries the next of 4 TTS models (gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts, gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts). Google doesn't publish the daily free limit for TTS. See yours at [aistudio.google.com/rate-limit](https://aistudio.google.com/rate-limit). One request can be a whole script (up to about 1,200 words).
+
+**Privacy:** on the free tier, Google may use the text you send to improve its products. Don't voice private or client material.
+
+### What is in the folder
+
+- `SKILL.md`: when Claude uses the skill, first-time setup, and the voice picker.
+- `voice.py`: the command-line tool (`say`, `design`, `delete`, `list`, `voices`, `default`, `usage`, `where`). Run `python3 free-voice/voice.py -h` for help.
 
 ## Building the .skill file
 
