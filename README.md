@@ -62,9 +62,9 @@ Make a deck of question-and-answer flashcards that teach the concept first, prin
 
 ### Example
 
-**[FastAPI Flashcards: from Routes to JWT Authentication](https://www.youtube.com/watch?v=dwvtkUu2rbM&t=4s)** is a FastAPI flashcard deck in this style, made into a YouTube video.
+**[FastAPI Flashcards: 69 Cards, from HTTP Basics to Testing and Web Pages](https://www.youtube.com/watch?v=0W1D1FJgRYk)** is a FastAPI flashcard deck in this style, made into a YouTube video.
 
-<p align="center"><a href="https://www.youtube.com/watch?v=dwvtkUu2rbM&t=4s"><img src="https://i.ytimg.com/vi/dwvtkUu2rbM/hqdefault.jpg" alt="FastAPI Flashcards: from Routes to JWT Authentication, on YouTube" width="480"></a></p>
+<p align="center"><a href="https://www.youtube.com/watch?v=0W1D1FJgRYk"><img src="https://i.ytimg.com/vi/0W1D1FJgRYk/hqdefault.jpg" alt="FastAPI Flashcards: 69 Cards, from HTTP Basics to Testing and Web Pages, on YouTube" width="480"></a></p>
 
 ### How to use it
 
