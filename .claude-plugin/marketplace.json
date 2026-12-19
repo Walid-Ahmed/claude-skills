@@ -4,7 +4,7 @@
     "name": "Walid Ahmed"
   },
   "metadata": {
-    "description": "Skills for Claude: study flashcard decks, a checked document humanizer, and a step-by-step book writer",
+    "description": "Skills for Claude: study flashcard decks, a checked document humanizer, a step-by-step book writer, and free AI voiceovers",
     "version": "1.0.0"
   },
   "plugins": [
@@ -28,6 +28,13 @@
       "source": "./",
       "strict": false,
       "skills": ["./book-writer"]
+    },
+    {
+      "name": "free-voice",
+      "description": "Free AI voiceovers with Google Gemini text-to-speech: turn any text or script into a natural WAV narration, design your own voices, and pick a default. Uses your own free Google API key; Claude guides the one-minute setup.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./free-voice"]
     }
   ]
 }
